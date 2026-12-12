@@ -1,5 +1,15 @@
 const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000/api';
 
+export class ApiError extends Error {
+  status: number;
+
+  constructor(message: string, status: number) {
+    super(message);
+    this.name = "ApiError";
+    this.status = status;
+  }
+}
+
 function getToken(): string | null {
   return localStorage.getItem('authToken');
 }
@@ -14,7 +24,7 @@ async function get<T>(path: string): Promise<T> {
     headers: authHeaders(),
   });
 
-  if (!res.ok) throw new Error(`GET ${path} failed: ${res.status}`);
+  if (!res.ok) throw new ApiError(`GET ${path} failed: ${res.status}`, res.status);
   return res.json();
 }
 
@@ -28,7 +38,7 @@ async function post<T>(path: string, body: unknown): Promise<T> {
     body: JSON.stringify(body),
   });
 
-  if (!res.ok) throw new Error(`POST ${path} failed: ${res.status}`);
+  if (!res.ok) throw new ApiError(`POST ${path} failed: ${res.status}`, res.status);
   return res.json();
 }
 
@@ -42,7 +52,7 @@ async function postBinary<T>(path: string, data: Blob): Promise<T> {
     body: data,
   });
 
-  if (!res.ok) throw new Error(`POST ${path} failed: ${res.status}`);
+  if (!res.ok) throw new ApiError(`POST ${path} failed: ${res.status}`, res.status);
   return res.json();
 }
 
@@ -51,7 +61,7 @@ async function getBinary(path: string): Promise<ArrayBuffer> {
     headers: authHeaders(),
   });
 
-  if (!res.ok) throw new Error(`GET ${path} failed: ${res.status}`);
+  if (!res.ok) throw new ApiError(`GET ${path} failed: ${res.status}`, res.status);
   return res.arrayBuffer();
 }
 
@@ -61,7 +71,7 @@ async function del(path: string): Promise<void> {
     headers: authHeaders(),
   });
 
-  if (!res.ok) throw new Error(`DELETE ${path} failed: ${res.status}`);
+  if (!res.ok) throw new ApiError(`DELETE ${path} failed: ${res.status}`, res.status);
 }
 
 async function patch<T>(path: string, body: unknown): Promise<T> {
@@ -71,7 +81,7 @@ async function patch<T>(path: string, body: unknown): Promise<T> {
     body:    JSON.stringify(body),
   });
 
-  if (!res.ok) throw new Error(`PATCH ${path} failed: ${res.status}`);
+  if (!res.ok) throw new ApiError(`PATCH ${path} failed: ${res.status}`, res.status);
 
   return res.json();
 }
@@ -83,7 +93,7 @@ async function putBinary<T>(path: string, data: Blob): Promise<T> {
     body:    data,
   });
 
-  if (!res.ok) throw new Error(`PUT ${path} failed: ${res.status}`);
+  if (!res.ok) throw new ApiError(`PUT ${path} failed: ${res.status}`, res.status);
   return res.json();
 }
 
