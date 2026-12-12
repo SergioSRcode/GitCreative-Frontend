@@ -9,6 +9,8 @@ export type AuthResponse = {
   },
 };
 
+type DeleteResponse = { deleted: boolean };
+
 export async function login(
   email: string,
   password: string
@@ -23,4 +25,10 @@ export async function register(
   website: string = ''  // HP field - always empty
 ): Promise<AuthResponse> {
   return apiClient.post('/auth/register', { email, password, displayName, website });
+}
+
+export async function deleteAccount(
+  password: string
+): Promise<DeleteResponse> {
+  return apiClient.post('/auth/delete-account', { password });
 }
