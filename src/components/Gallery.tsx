@@ -9,6 +9,8 @@ import { renameProject } from "../api/projects";
 import { fetchProjectThumbnail } from "../utils/thumbnail";
 import { CANVAS_SIZE_PRESETS, resolveScreenSize } from '../types/canvasSize';
 import { Footer } from "./Footer";
+import { DeleteAccountDialog } from "./DeleteAccountDialog";
+import { deleteAccount } from "../api/auth";
 
 export function Gallery() {
   const navigate = useNavigate();
@@ -25,6 +27,7 @@ export function Gallery() {
   const [customWidth,  setCustomWidth]  = useState(1920);
   const [customHeight, setCustomHeight] = useState(1080);
   const [useCustomSize, setUseCustomSize] = useState(false);
+  const [closeAccountDeletionDialog, setCloseAccountDeletionDialog] = useState(true);
 
   async function loadProjects() {
     setLoading(true);
@@ -101,6 +104,11 @@ export function Gallery() {
   function handleLogout() {
     localStorage.removeItem('authToken');
     navigate('/auth');
+  }
+
+  async function handleAccountDeletion(password: string) {
+    await deleteAccount(password);
+    handleLogout();
   }
 
   async function handleImport(file: File) {
@@ -419,7 +427,15 @@ export function Gallery() {
           ))}
         </div>
       )}
-    <Footer onDeleteClick={() => console.log('clicked')} />
+      <Footer 
+        onDeleteClick={() => setCloseAccountDeletionDialog(false)}
+      />
+      {!closeAccountDeletionDialog && (
+        <DeleteAccountDialog
+          closeDialog={() => setCloseAccountDeletionDialog(true)}
+          onConfirm={handleAccountDeletion}
+        />
+      )}
     </div>
   );
 }
