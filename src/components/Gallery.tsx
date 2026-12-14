@@ -8,6 +8,7 @@ import { deserialiseDocumentCompressed } from "../utils/document";
 import { renameProject } from "../api/projects";
 import { fetchProjectThumbnail } from "../utils/thumbnail";
 import { CANVAS_SIZE_PRESETS, resolveScreenSize } from '../types/canvasSize';
+// import { DeleteAccountDialog } from "./DeleteAccountDialog";
 
 export function Gallery() {
   const navigate = useNavigate();

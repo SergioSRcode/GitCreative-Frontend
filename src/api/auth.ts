@@ -9,7 +9,7 @@ export type AuthResponse = {
   },
 };
 
-type DeleteResponse = { deleted: boolean };
+export type DeleteResponse = { deleted: boolean };
 
 export async function login(
   email: string,
