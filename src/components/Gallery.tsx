@@ -8,7 +8,7 @@ import { deserialiseDocumentCompressed } from "../utils/document";
 import { renameProject } from "../api/projects";
 import { fetchProjectThumbnail } from "../utils/thumbnail";
 import { CANVAS_SIZE_PRESETS, resolveScreenSize } from '../types/canvasSize';
-// import { DeleteAccountDialog } from "./DeleteAccountDialog";
+import { Footer } from "./Footer";
 
 export function Gallery() {
   const navigate = useNavigate();
@@ -182,6 +182,9 @@ export function Gallery() {
 
   return (
     <div style={{
+      display: 'flex',
+      flexDirection: 'column',
+      boxSizing: 'border-box',
       minHeight: '100vh',
       background: '#f5f5f3',
       padding: 32,
@@ -416,6 +419,7 @@ export function Gallery() {
           ))}
         </div>
       )}
+    <Footer onDeleteClick={() => console.log('clicked')} />
     </div>
   );
 }
